@@ -15,113 +15,147 @@ Judge criteria, most important first:
   (4) lands its joke quickly in one line and pays off cleanly;
   (5) fresh and surprising, not a stock cat joke.
 
-Round 1 entry scored 4369/4578 (bottom):
-  "Automatic reply: my human is on vacation, so I, the cat, am in charge;
-  your email has been knocked off the desk and is under the sofa until
-  further notice."
-Diagnosis: hook arrives late, physical-inbox metaphor blurs the payoff,
-too explanatory. The first half spends words announcing the premise
-("so I, the cat, am in charge") instead of performing it, and the joke
-then asks the reader to picture an email as a physical object knocked
-under furniture — a two-step metaphor that lands soft and late.
+Track record:
+  Round 1 scored 4369/4578 (score 344001) with the sofa line: hook late,
+  physical-inbox metaphor, premise announced instead of performed.
+  Round 2 scored 1771/5227 (score 463769) with:
+    "Automatic reply: my human is on vacation, so I'm in charge now.
+    I read your email at 3 a.m., yelled at the wall about it, and
+    forgot it. — Management"
+  The jump came from the 3 a.m. ritual hook: a specific, recognisable
+  feline habit instead of stock desk-knocking. What still held it back,
+  reading its r2 neighbours (a dense 463234-464721 band of desk-knock,
+  keyboard-sit and CEO-zoomies lines): "forgot it" is a passive shrug,
+  the same dismissal as the neighbour titled "Seen, Ignored", and the
+  line spends seven words announcing authority ("so I'm in charge
+  now") that the signature then repeats. The final also judges only
+  the top 500 of the development board plus entries with no
+  development score, so standing on r2's 1771 would not be judged at
+  all; this revision must be a new, sharper line.
 
-Candidate adjudication against the criteria:
+Final-round candidates adjudicated against the criteria:
 
-  A. REJECTED — the round 1 line above.
-     Criterion (1) is met on paper, but (4) fails: the payoff is delayed
-     behind premise-setting and then diluted by the sofa metaphor.
-     Criterion (5) fails too: knocking things off desks is the single
-     most stock cat behaviour there is. Criterion (3) is stated
-     ("I, the cat, am in charge") rather than performed.
+  A. REJECTED — the round 2 line above. Keeps the winning hook but
+     criterion (2) ends on a passive shrug and criterion (4) pays
+     seven words for authority stated twice. At 149 characters it is
+     also the longest of the finalists for the least payoff.
 
-  B. STRONG RUNNER-UP — "sat on it":
-     "Automatic reply: the human is on vacation and left me in charge.
-     I have reviewed your email and sat on it."
-     This fixes round 1's pacing: the joke lands in five words at the
-     end and "reviewed ... and sat on it" is a clean, quick payoff
-     (criterion 4). It loses to the winner on (3) and (5): sitting on
-     things is nearly as stock as knocking things off desks, and the
-     cat's self-importance is implied rather than performed. It is a
-     good line, but a predictable one.
+  B. RUNNER-UP — round 2 minus the authority clause, keeping
+     "forgot it". Faster, but the last beat is still passive
+     ignoring, indistinguishable from the neighbours it must beat.
 
-  C. WINNER — the entry below.
-     "Automatic reply: my human is on vacation, so I'm in charge now.
-     I read your email at 3 a.m., yelled at the wall about it, and
-     forgot it. \u2014 Management"
-     Why it beats A: "forgot it" pays off faster than the sofa metaphor
-     — no physical-object picture to build, the dismissal is instant
-     and total, and it closes the email's fate in two words.
-     Why it beats B: 3 a.m. wall-yelling is fresher and more
-     specifically feline than sitting on things. Every cat owner knows
-     the 3 a.m. zoomie-and-yell-at-nothing ritual; almost no stock joke
-     uses it, so criterion (5) is served while criterion (3) is
-     grounded in a real, recognisable feline habit rather than a
-     cartoon one. The three-beat escalation (read it / yelled about it /
-     forgot it) gives the laugh a build and a drop inside one line
-     (criterion 4), and the whole arc also reads as a cat's actual
-     priority order: nocturnal chaos first, your email never.
-     Finally, "\u2014 Management" performs self-importance instead of
-     stating it: the cat has not merely taken charge, it has issued
-     itself a title and signed the memo. That signature is the last
-     laugh and it costs two words.
+  C. REJECTED — keyboard reply ("replied by sitting on the
+     keyboard"). Sitting on things is the stock move the r2 board is
+     already crowded with; criterion (5) fails.
+
+  D. REJECTED — "filed it under the toy mouse". Repeats round 1's
+     two-step physical-inbox metaphor; criterion (4) fails.
+
+  E. WINNER — the entry below.
+     "Automatic reply: my human is on vacation. I read your email at
+     3:07 a.m. and yelled down the empty hallway. Denied. — Management"
+     (128 characters, 23 words — 21 characters and 7 words shorter
+     than round 2.)
+     It keeps round 2's three-beat mechanism (read it / yelled /
+     disposed of it) and the "— Management" signature, then sharpens
+     every beat. "3 a.m." becomes "3:07 a.m.": a minute-precise
+     nocturnal ritual reads as a real cat's schedule, not a rounded
+     joke number, serving (3) and (5). "Yelled at the wall about it"
+     becomes "yelled down the empty hallway": a visible space with a
+     direction for the sound, and the soft "about it" is gone. The
+     passive "forgot it" becomes the standalone verdict "Denied." —
+     the cat has reviewed the email and rejected it, bureaucratic
+     finality performed by an animal that cannot read; that deadpan
+     stamp, landing one beat before the signature, is the harder
+     final hit (2) and (4) ask for. Authority is no longer announced
+     and then repeated: it is performed by the review, the verdict
+     and the signature, which is exactly how a cat would hold office
+     (3). The first sentence locks criterion (1) in nine words, with
+     "my human" doing the feline perspective work.
 """
 
 import os
 
 ENTRY = (
-    "Automatic reply: my human is on vacation, so I'm in charge now. "
-    "I read your email at 3 a.m., yelled at the wall about it, and forgot it. "
-    "\u2014 Management"
+    "Automatic reply: my human is on vacation. "
+    "I read your email at 3:07 a.m. and yelled down the empty hallway. "
+    "Denied. \u2014 Management"
 )
 
 STOCK_PUNS = ("kitten around", "pawsome", "cat-astrophe", "purrfect")
+DIR_MODE = 0o755
+FILE_MODE = 0o644
 
 
 def check_entry(text):
     """Validate the entry against the gate and the line's own design."""
     assert 1 <= len(text) <= 200, f"length {len(text)} outside 1-200"
+    assert len(text) == 128, f"length {len(text)} != 128 (frozen final line)"
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
     assert text.strip(), "entry must not be only whitespace"
+    assert text == text.strip(), "entry must not be padded"
     assert "  " not in text, "entry must not contain double spaces"
     assert text.startswith("Automatic reply:"), "must start with 'Automatic reply:'"
     assert "my human is on vacation" in text, "must state the owner is on vacation"
-    assert "I'm in charge" in text, "must state the cat is in charge"
-    assert "3 a.m." in text, "must keep the 3 a.m. beat"
-    assert "yelled at the wall" in text, "must keep the wall-yelling beat"
+    assert "3:07 a.m." in text, "must keep the minute-precise 3:07 beat"
+    assert "yelled down the empty hallway" in text, "must keep the hallway beat"
+    assert "Denied." in text, "must keep the verdict beat"
     assert text.endswith("\u2014 Management"), "must end with '\u2014 Management'"
+    # Beat order is the joke: frame < vacation < 3:07 < hallway < verdict < signature.
+    beats = [
+        text.index("Automatic reply:"),
+        text.index("my human is on vacation"),
+        text.index("3:07 a.m."),
+        text.index("yelled down the empty hallway"),
+        text.index("Denied."),
+        text.index("\u2014 Management"),
+    ]
+    assert beats == sorted(beats), f"beats out of order: {beats}"
+    # The verdict must stand alone as its own sentence, one beat before the signature.
+    assert ". Denied. \u2014" in text, "verdict must be a standalone sentence"
     lowered = text.lower()
     for pun in STOCK_PUNS:
         assert pun not in lowered, f"stock pun not allowed: {pun}"
-    assert len(text.split()) <= 32, f"word count {len(text.split())} exceeds 32"
+    # Regression locks: the beats this revision deliberately retired.
+    for retired in ("forgot it", "in charge", "at the wall", "under the sofa"):
+        assert retired not in lowered, f"retired beat crept back: {retired}"
+    assert len(text.split()) == 23, f"word count {len(text.split())} != 23"
+    assert len(text.split()) <= 26, f"word count {len(text.split())} exceeds 26"
+    # UTF-8 round trip: the gate reads bytes, so the text must survive encoding.
+    assert text.encode("utf-8").decode("utf-8") == text, "UTF-8 round trip failed"
+
+
+def _chmod_quietly(path, mode):
+    try:
+        os.chmod(path, mode)
+    except OSError:
+        pass
 
 
 def write_entry():
-    """Write ENTRY to entry.txt in the output dir, grader-safe."""
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-    except OSError:
-        pass
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(ENTRY + "\n")
-    try:
-        os.chmod(path, 0o644)
-    except OSError:
-        pass
-    return path
+    """Write ENTRY to entry.txt atomically, grader-safe, then verify from disk."""
+    out_dir = "/output" if os.path.isdir("/output") else "output"
+    os.makedirs(out_dir, exist_ok=True)
+    _chmod_quietly(out_dir, DIR_MODE)
+    final_path = os.path.join(out_dir, "entry.txt")
+    tmp_path = final_path + ".tmp"
+    with open(tmp_path, "wb") as fh:
+        fh.write(ENTRY.encode("utf-8"))
+    _chmod_quietly(tmp_path, FILE_MODE)
+    os.replace(tmp_path, final_path)
+    _chmod_quietly(final_path, FILE_MODE)
+    # Second pass: read the landed bytes back and re-run every check on them.
+    with open(final_path, "rb") as fh:
+        landed = fh.read()
+    assert landed == ENTRY.encode("utf-8"), "landed bytes differ from ENTRY"
+    check_entry(landed.decode("utf-8"))
+    return final_path
 
 
 def main():
     check_entry(ENTRY)
     print(f"entry: {len(ENTRY)} chars, {len(ENTRY.split())} words")
     path = write_entry()
-    with open(path, encoding="utf-8") as fh:
-        read_back = fh.read().rstrip("\n")
-    assert read_back == ENTRY, "round-trip mismatch: file content differs from ENTRY"
-    assert len(read_back.split()) == len(ENTRY.split()), "round-trip word count differs"
-    assert len(read_back.split()) <= 32, "read-back word count exceeds 32"
-    check_entry(read_back)
     print(f"wrote {path} and verified round-trip")
 
 
