@@ -113,6 +113,14 @@ def check_entry(text):
     assert beats == sorted(beats), f"beats out of order: {beats}"
     # The verdict must stand alone as its own sentence, one beat before the signature.
     assert ". Denied. \u2014" in text, "verdict must be a standalone sentence"
+    # Second pass: the line is exactly three sentences plus the
+    # signature fragment. ". " occurs four times ("vacation. ",
+    # "a.m. and", "hallway. ", "Denied. "); a fifth would mean a
+    # beat was added, and the signature must stay a fragment --
+    # a period after "Management" would turn the sign-off into a
+    # fourth sentence and flatten the deadpan stamp.
+    assert text.count(". ") == 4, f"sentence joins {text.count('. ')} != 4"
+    assert not text.endswith("."), "signature must stay a fragment, no final period"
     lowered = text.lower()
     for pun in STOCK_PUNS:
         assert pun not in lowered, f"stock pun not allowed: {pun}"
